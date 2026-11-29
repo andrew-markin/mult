@@ -30,8 +30,7 @@ Dependabot opens a weekly group pull request with minor and patch updates. To ch
 - The `build` check runs `npm ci`, both linters, the tests and the build on the new versions,
   so green CI needs no local rerun; `deploy` stays skipped on pull requests.
 - Skim the release notes of the bumped packages for security fixes and behavior changes. The
-  app is an SPA, so Quasar SSR fixes do not apply, but a Quasar bump needs the computed-style
-  comparison between `npm run dev` and `npm run preview` from the purge-css decision below.
+  app is an SPA, so Quasar SSR fixes do not apply.
 - Merge as squash with branch deletion, as the earlier update PRs. Afterwards pull `main`,
   run `npm install`, and watch the Deploy workflow and the site as after any push.
 
@@ -54,8 +53,7 @@ dates here and commit.
   Spanish, Portuguese, Catalan, Swedish and Icelandic keep `×` and `÷` for lack of certainty.
 - Heading lines of the README are drawn over floating images by GitHub, so no `#` or `##`
   heading may sit beside the animation; the text before "How to use" has to be long enough.
-- `plugins/purge-css.js` (shared with Spark) keeps the classes Quasar puts together at runtime by
-  the parts of their names found in the scripts, except parts shorter than four characters like
-  `bg-`, so the score badge colors are listed in its safelist. It keeps the stylesheet names, and
-  the service worker checks stylesheets by content (`dontCacheBustURLsMatching`). After Quasar
-  updates, compare the computed styles of the app between `npm run dev` and `npm run preview`.
+- The stylesheet ships whole, Quasar's included. Purging it to the classes the app uses saved about
+  30 kB gzip, but had to guess the classes Quasar assembles at runtime, and needed the computed
+  styles compared between `npm run dev` and `npm run preview` after every Quasar update, so it was
+  dropped.
