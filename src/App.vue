@@ -179,7 +179,7 @@ reset()
   border-bottom: none;
 }
 // Answers are short enough for a line on common phones, scale them down to fit narrower ones
-@media (max-width: 359px) {
+@media (max-width: 374px) {
   .text-button {
     font-size: 1rem;
     line-height: 1.5rem;
