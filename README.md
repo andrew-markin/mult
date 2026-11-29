@@ -12,8 +12,8 @@ Multiplication trainer. A progressive web app that drills the multiplication tab
 install it: in Safari on iPhone or iPad tap Share → Add to Home Screen, in Chrome tap Install app
 (or Add to Home screen) in the menu.
 
-- **Spaced repetition:** mistakes come back soon, while well-known facts are confirmed less and
-  less often.
+- **Spaced repetition:** mistakes keep coming back until they stick, while well-known facts are
+  confirmed less and less often.
 - **Multiplication and division** mixed in one flow, 128 facts from 2 × 2 to 9 × 9.
 - **70 languages**, picked by the browser, with local digits and operation signs.
 - **Keyboard friendly:** Space or Enter reveals the answer, the arrow keys grade it.
